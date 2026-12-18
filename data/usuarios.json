@@ -1,0 +1,92 @@
+[
+    {
+        "id": "70bcd1a0-0846-4a4b-8b52-5371278d4895",
+        "nombre": "ALFREDO GOMEZ",
+        "correo": "enriel2014@gmail.com",
+        "passwordHash": "$2b$12$arBTb2Q78yDoSte.IfgP8erVOhFbwKa7M3J2mBuaDf6cTLawPXpA.",
+        "rol": "administrador",
+        "estado": "activo",
+        "fechaCreacion": "2026-12-17T09:20:04.220Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "b4b90a6b-a997-4ed9-baa0-936a8d9b8763",
+        "nombre": "BORJA FORMACION TIC",
+        "correo": "borja.formaciontic@gmail.com",
+        "passwordHash": null,
+        "rol": "responsable_soporte",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:28:42.926Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "75036ec1-7db3-4b5a-8c0d-0c869e4050bc",
+        "nombre": "JORDAN RAMIREZ",
+        "correo": "jordanramirezmendoza@hotmail.com",
+        "passwordHash": null,
+        "rol": "tecnico",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:33:05.650Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "06720f5d-ec48-4318-986d-041c2ed3d0f3",
+        "nombre": "LAZARO EMTD",
+        "correo": "lazaroemtd@gmail.com",
+        "passwordHash": null,
+        "rol": "tecnico",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:33:42.459Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "f3b1b235-02cc-47f4-966b-18a684fcbe34",
+        "nombre": "ALBERTO EMTD",
+        "correo": "alberto.emtd@gmail.com",
+        "passwordHash": null,
+        "rol": "tecnico",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:35:20.779Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "9a66d8a6-1fc1-48b6-9533-cedc9476247d",
+        "nombre": "JOSEMA EMTD",
+        "correo": "josemaemtd@gmail.com",
+        "passwordHash": null,
+        "rol": "empleado",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:36:11.729Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "9fb23388-1c77-4462-a12d-dd3814bc344c",
+        "nombre": "BRYAN EMTD",
+        "correo": "bryan.emtd@gmail.com",
+        "passwordHash": null,
+        "rol": "empleado",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:37:48.986Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "a5b0d093-b180-4e2e-8782-ee3cf155057e",
+        "nombre": "FLORENCIO",
+        "correo": "flojogong@gmail.com",
+        "passwordHash": null,
+        "rol": "empleado",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:38:49.138Z",
+        "tokenVersion": 0
+    },
+    {
+        "id": "7a5091b1-ebd5-44b7-94b9-ee94d2e71cd1",
+        "nombre": "ASHLEY",
+        "correo": "ashleyleon.emtd@gmail.com",
+        "passwordHash": null,
+        "rol": "empleado",
+        "estado": "pendiente",
+        "fechaCreacion": "2026-12-17T11:40:44.474Z",
+        "tokenVersion": 0
+    }
+]

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activar cuenta | Soporte Técnico EMTD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #edf2f7;
+            color: #263445;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(20, 45, 70, .10);
+        }
+
+        .cabecera {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .cabecera h1 {
+            color: #173b63;
+            font-size: 23px;
+            margin: 0 0 10px;
+        }
+
+        .cabecera p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #27669d;
+            box-shadow: 0 0 0 2px rgba(39,102,157,.12);
+        }
+
+        .ayuda {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 7px;
+        }
+
+        .boton {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #174b83;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #10385f;
+        }
+
+        .boton:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .aviso {
+            display: none;
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .aviso.error {
+            display: block;
+            background: #fff1f0;
+            color: #a52b32;
+        }
+
+        .aviso.exito {
+            display: block;
+            background: #e8f7ed;
+            color: #21683b;
+        }
+
+        .pie {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .pie a {
+            color: #174b83;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="cabecera">
+
+            <h1>Soporte Técnico EMTD</h1>
+
+            <p>
+                Activa tu cuenta estableciendo una contraseña personal
+                para acceder al portal de soporte técnico.
+            </p>
+
+        </div>
+
+        <div id="aviso" class="aviso" role="alert"></div>
+
+        <form id="formulario-activacion">
+
+            <div class="campo">
+
+                <label for="password">
+                    Nueva contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Introduce tu contraseña"
+                    minlength="12"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <p class="ayuda">
+                    La contraseña debe tener al menos 12 caracteres.
+                </p>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="confirmar-password">
+                    Confirmar contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmar-password"
+                    name="confirmar-password"
+                    placeholder="Repite tu contraseña"
+                    minlength="12"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="boton"
+                id="boton-activar"
+            >
+                Activar mi cuenta
+            </button>
+
+        </form>
+
+        <div class="pie">
+
+            <p>
+                Escuela Municipal de Talento Digital
+            </p>
+
+            <a href="/login.html">
+                Volver al inicio de sesión
+            </a>
+
+        </div>
+
+    </div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const formulario = document.getElementById(
+        "formulario-activacion"
+    );
+
+    const password = document.getElementById("password");
+
+    const confirmarPassword = document.getElementById(
+        "confirmar-password"
+    );
+
+    const boton = document.getElementById("boton-activar");
+
+    const aviso = document.getElementById("aviso");
+
+    // RECUPERAR EL TOKEN DEL ENLACE DE INVITACIÓN
+
+    const parametros = new URLSearchParams(
+        window.location.search
+    );
+
+    const token = parametros.get("token");
+
+    // MOSTRAR AVISOS
+
+    function mostrarAviso(mensaje, tipo) {
+
+        aviso.textContent = mensaje;
+
+        aviso.className = "aviso " + tipo;
+
+    }
+
+    // COMPROBAR QUE EXISTE UN TOKEN
+
+    if (!token) {
+
+        mostrarAviso(
+            "El enlace de activación no contiene un código válido. Solicita una nueva invitación al administrador.",
+            "error"
+        );
+
+        formulario.style.display = "none";
+
+        return;
+    }
+
+    // ENVIAR SOLICITUD DE ACTIVACIÓN
+
+    formulario.addEventListener("submit", async function (evento) {
+
+        evento.preventDefault();
+
+        aviso.style.display = "none";
+
+        const nuevaPassword = password.value;
+
+        const confirmacion = confirmarPassword.value;
+
+        // VALIDAR LONGITUD
+
+        if (nuevaPassword.length < 12) {
+
+            mostrarAviso(
+                "La contraseña debe tener al menos 12 caracteres.",
+                "error"
+            );
+
+            return;
+        }
+
+        // COMPROBAR QUE LAS CONTRASEÑAS COINCIDEN
+
+        if (nuevaPassword !== confirmacion) {
+
+            mostrarAviso(
+                "Las contraseñas no coinciden. Comprueba los dos campos.",
+                "error"
+            );
+
+            return;
+        }
+
+        boton.disabled = true;
+
+        boton.textContent = "Activando cuenta...";
+
+        try {
+
+            const respuesta = await fetch(
+                "/api/auth/activar-cuenta",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify({
+                        token: token,
+                        password: nuevaPassword
+                    })
+                }
+            );
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || resultado.estado === "error") {
+
+                throw new Error(
+                    resultado.mensaje ||
+                    "No se ha podido activar la cuenta."
+                );
+            }
+
+            mostrarAviso(
+                resultado.mensaje ||
+                "Tu cuenta se ha activado correctamente. Ya puedes iniciar sesión.",
+                "exito"
+            );
+
+            formulario.reset();
+
+            formulario.style.display = "none";
+
+            // REDIRIGIR AL LOGIN DESPUÉS DE UNOS SEGUNDOS
+
+            setTimeout(function () {
+
+                window.location.replace("/login.html");
+
+            }, 4000);
+
+        } catch (error) {
+
+            mostrarAviso(
+                error.message,
+                "error"
+            );
+
+            boton.disabled = false;
+
+            boton.textContent = "Activar mi cuenta";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

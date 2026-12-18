@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso | Soporte Técnico EMTD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .login-contenedor {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, .10);
+        }
+
+        .login-contenedor h1 {
+            text-align: center;
+            color: #173b63;
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        .login-subtitulo {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #344054;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .campo input:focus {
+            outline: 2px solid #8ab4dc;
+            border-color: #174b83;
+        }
+
+        .boton-login {
+            width: 100%;
+            padding: 14px;
+            background: #174b83;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-login:hover {
+            background: #10365f;
+        }
+
+        .boton-login:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #mensaje-login {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error {
+            color: #b42318;
+        }
+
+        .exito {
+            color: #187a36;
+        }
+
+        .volver {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #174b83;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-contenedor">
+
+        <h1>Soporte Técnico EMTD</h1>
+
+        <p class="login-subtitulo">
+            Acceso al portal de soporte
+        </p>
+
+        <form id="formulario-login">
+
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    maxlength="254"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="password">Contraseña</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    maxlength="128"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="boton-login"
+                id="boton-login"
+            >
+                Iniciar sesión
+            </button>
+
+            <p
+                id="mensaje-login"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <a href="/" class="volver">
+            Volver al formulario de incidencias
+        </a>
+
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const formulario = document.getElementById("formulario-login");
+        const mensaje = document.getElementById("mensaje-login");
+        const boton = document.getElementById("boton-login");
+
+        formulario.addEventListener("submit", async function (evento) {
+
+            evento.preventDefault();
+
+            mensaje.textContent = "";
+            mensaje.className = "";
+
+            const correo = document.getElementById("correo").value.trim();
+            const password = document.getElementById("password").value;
+
+            boton.disabled = true;
+            boton.textContent = "Comprobando...";
+
+            try {
+
+                const respuesta = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        correo,
+                        password
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        resultado.mensaje || "No se pudo iniciar sesión."
+                    );
+                }
+
+                mensaje.textContent = "Acceso correcto. Redirigiendo...";
+                mensaje.className = "exito";
+
+                if (resultado.usuario.rol === "administrador") {
+
+                    window.location.replace("/admin.html");
+
+                } else {
+
+                    // Los paneles de los demás perfiles se desarrollarán
+                    // en las siguientes fases.
+
+                    mensaje.textContent =
+                        "Acceso correcto. El panel de tu perfil todavía está en desarrollo.";
+
+                    boton.disabled = false;
+                    boton.textContent = "Iniciar sesión";
+
+                }
+
+            } catch (error) {
+
+                mensaje.textContent = error.message;
+                mensaje.className = "error";
+
+                boton.disabled = false;
+                boton.textContent = "Iniciar sesión";
+
+            }
+
+        });
+
+    });
+    </script>
+
+</body>
+</html>

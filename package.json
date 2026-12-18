@@ -1,0 +1,19 @@
+{
+  "name": "soporte-tecnico-emtd",
+  "version": "1.0.0",
+  "description": "Soporte Técnico - Escuela Municipal de Talento Digital",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "nodemailer": "^10.6.7"
+  }
+}

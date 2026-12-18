@@ -1,0 +1,676 @@
+
+/* ==================================================
+   EMTD - SOPORTE TÉCNICO
+   Escuela Municipal de Talento Digital
+   Proyecto demostrativo educativo
+================================================== */
+
+
+/* ==========================================
+   01. VARIABLES CORPORATIVAS
+========================================== */
+
+:root {
+    --emtd-principal: #263B49;
+    --emtd-secundario: #405D70;
+    --emtd-acento: #8299A7;
+
+    --emtd-fondo: #EEF1F3;
+    --emtd-blanco: #FFFFFF;
+
+    --emtd-texto: #293943;
+    --emtd-texto-secundario: #71808A;
+
+    --emtd-borde: #D8E0E5;
+    --emtd-fondo-campo: #F8FAFB;
+
+    --emtd-sombra: 0 12px 35px rgba(35, 51, 61, 0.08);
+}
+
+
+/* ==========================================
+   02. CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--emtd-fondo);
+    color: var(--emtd-texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* ==========================================
+   03. CABECERA CORPORATIVA
+========================================== */
+
+.cabecera {
+    width: 100%;
+    background: var(--emtd-principal);
+    color: var(--emtd-blanco);
+    padding: 23px 30px;
+    border-bottom: 3px solid var(--emtd-acento);
+}
+
+.cabecera-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================
+   04. IDENTIDAD EMTD
+========================================== */
+
+.identidad {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.logotipo {
+    width: 76px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F4F5;
+    color: var(--emtd-principal);
+    border-radius: 5px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.identidad-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nombre-aplicacion {
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+}
+
+.nombre-institucion {
+    color: #D1DCE2;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+
+/* ==========================================
+   05. IDENTIFICACIÓN DEL ENTORNO
+========================================== */
+
+.entorno-demostracion {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid #718794;
+    border-radius: 4px;
+    color: #E0E7EB;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.indicador {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #C5A76A;
+}
+
+
+/* ==========================================
+   06. CONTENEDOR PRINCIPAL
+========================================== */
+
+.contenedor {
+    width: 100%;
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.formulario-contenedor {
+    width: 100%;
+    padding: 44px 48px;
+    background: var(--emtd-blanco);
+    border: 1px solid #E0E5E8;
+    border-radius: 12px;
+    box-shadow: var(--emtd-sombra);
+}
+
+
+/* ==========================================
+   07. ENCABEZADO DEL FORMULARIO
+========================================== */
+
+.encabezado-formulario {
+    margin-bottom: 32px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--emtd-borde);
+}
+
+.titulo-seccion {
+    display: flex;
+    flex-direction: column;
+}
+
+.etiqueta-superior {
+    color: var(--emtd-secundario);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion h1 {
+    margin: 9px 0 3px;
+    color: var(--emtd-principal);
+    font-size: 27px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.nombre-completo {
+    margin: 0 0 12px;
+    color: var(--emtd-secundario);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.descripcion-formulario {
+    max-width: 680px;
+    margin: 0;
+    color: var(--emtd-texto-secundario);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   08. AVISO DE PROYECTO DEMOSTRATIVO
+========================================== */
+
+.aviso-demostracion {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 20px;
+    padding: 13px 16px;
+    border-left: 3px solid var(--emtd-acento);
+    background: #F1F4F6;
+    color: var(--emtd-texto);
+    font-size: 12px;
+}
+
+.aviso-demostracion strong {
+    color: var(--emtd-principal);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.aviso-demostracion span {
+    color: var(--emtd-texto-secundario);
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   09. APARTADOS DEL FORMULARIO
+========================================== */
+
+form h3 {
+    margin: 36px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--emtd-borde);
+    color: var(--emtd-principal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+
+/* ==========================================
+   10. GRUPOS DE CAMPOS
+========================================== */
+
+.grupo-campo {
+    min-width: 0;
+    margin-bottom: 27px;
+}
+
+
+/* ==========================================
+   11. ETIQUETAS
+========================================== */
+
+.grupo-campo label,
+.grupo-campo .etiqueta-campo {
+    display: block;
+    margin-bottom: 10px;
+    color: #344955;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.15px;
+}
+
+.grupo-campo .etiqueta-campo {
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   12. CAMPOS DE TEXTO Y DESPLEGABLES
+========================================== */
+
+.grupo-campo input:not([type="hidden"]),
+.grupo-campo select,
+.grupo-campo textarea {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 16px;
+    border: 1px solid var(--emtd-borde);
+    border-radius: 7px;
+    background: var(--emtd-fondo-campo);
+    color: var(--emtd-texto);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* PLACEHOLDER */
+
+.grupo-campo input::placeholder,
+.grupo-campo textarea::placeholder {
+    color: #9AA6AD;
+    font-size: 13px;
+}
+
+
+/* ESTADO FOCUS */
+
+.grupo-campo input:focus,
+.grupo-campo select:focus,
+.grupo-campo textarea:focus {
+    border-color: var(--emtd-secundario);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(64, 93, 112, 0.12);
+}
+
+
+/* TEXTO DE AYUDA */
+
+.grupo-campo small {
+    display: block;
+    margin-top: 6px;
+    color: var(--emtd-texto-secundario);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   13. DESPLEGABLES
+========================================== */
+
+.grupo-campo select {
+    cursor: pointer;
+}
+
+.grupo-campo select:disabled {
+    background: #F0F2F4;
+    color: #929DA4;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+/* ==========================================
+   14. DESCRIPCIÓN DE LA INCIDENCIA
+========================================== */
+
+.grupo-campo textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   15. BOTONES DE ÁMBITO
+========================================== */
+
+.botones-ambito {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.boton-ambito {
+    min-width: 0;
+    min-height: 68px;
+    padding: 13px;
+    border: 1px solid var(--emtd-borde);
+    border-radius: 8px;
+    background: #F8FAFB;
+    color: #465761;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.boton-ambito:hover {
+    border-color: #8CA1AE;
+    background: #EDF3F6;
+}
+
+
+/* BOTÓN SELECCIONADO */
+
+.boton-ambito.activo,
+.boton-ambito[aria-pressed="true"] {
+    border-color: var(--emtd-secundario);
+    background: var(--emtd-secundario);
+    color: #FFFFFF;
+    box-shadow: 0 3px 9px rgba(48, 73, 87, 0.16);
+}
+
+
+/* ==========================================
+   16. ACCESIBILIDAD Y FOCO
+========================================== */
+
+.boton-ambito:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(64, 93, 112, 0.3);
+    outline-offset: 3px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+
+/* ==========================================
+   17. CONTADOR DE CARACTERES
+========================================== */
+
+.contador {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    color: var(--emtd-texto-secundario);
+    font-size: 12px;
+}
+
+.contador strong {
+    color: var(--emtd-secundario);
+}
+
+
+/* ==========================================
+   18. BOTONES DE ACCIÓN
+========================================== */
+
+.botones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--emtd-borde);
+}
+
+.botones-formulario button {
+    min-width: 155px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* BOTÓN ENVIAR */
+
+.boton-enviar {
+    border: 1px solid var(--emtd-secundario);
+    background: var(--emtd-secundario);
+    color: #FFFFFF;
+}
+
+.boton-enviar:hover {
+    border-color: var(--emtd-principal);
+    background: var(--emtd-principal);
+}
+
+
+/* BOTÓN LIMPIAR */
+
+.boton-limpiar {
+    border: 1px solid var(--emtd-borde);
+    background: #FFFFFF;
+    color: #53636C;
+}
+
+.boton-limpiar:hover {
+    background: #F0F3F5;
+    border-color: #B9C6CE;
+}
+
+
+/* ==========================================
+   19. MENSAJES DE VALIDACIÓN
+========================================== */
+
+#mensaje {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+#mensaje:empty {
+    display: none;
+}
+
+#mensaje.exito {
+    padding: 14px 16px;
+    border: 1px solid #C9DED1;
+    border-radius: 6px;
+    background: #F0F7F2;
+    color: #365B43;
+}
+
+#mensaje.error {
+    padding: 14px 16px;
+    border: 1px solid #E5CACA;
+    border-radius: 6px;
+    background: #FBF1F1;
+    color: #854343;
+}
+
+
+/* ==========================================
+   20. PIE DE PÁGINA
+========================================== */
+
+footer {
+    padding: 22px 15px;
+    color: var(--emtd-texto-secundario);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+footer p {
+    margin: 3px 0;
+}
+
+
+/* ==========================================
+   21. DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .cabecera {
+        padding: 20px;
+    }
+
+    .cabecera-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .identidad {
+        gap: 13px;
+    }
+
+    .logotipo {
+        width: 65px;
+        height: 58px;
+        font-size: 20px;
+    }
+
+    .nombre-aplicacion {
+        font-size: 19px;
+    }
+
+    .nombre-institucion {
+        font-size: 11px;
+    }
+
+    .entorno-demostracion {
+        max-width: 100%;
+        font-size: 9px;
+        letter-spacing: 0.7px;
+    }
+
+    .contenedor {
+        margin: 25px auto;
+        padding: 0 13px;
+    }
+
+    .formulario-contenedor {
+        padding: 27px 21px;
+    }
+
+    .titulo-seccion h1 {
+        font-size: 23px;
+    }
+
+    .nombre-completo {
+        font-size: 12px;
+    }
+
+    .botones-ambito {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .boton-ambito {
+        min-height: 55px;
+        text-align: left;
+    }
+
+    .botones-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .botones-formulario button {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   22. PANTALLAS MUY ESTRECHAS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .cabecera {
+        padding: 16px;
+    }
+
+    .identidad {
+        align-items: flex-start;
+    }
+
+    .logotipo {
+        width: 55px;
+        height: 52px;
+        font-size: 17px;
+    }
+
+    .nombre-aplicacion {
+        font-size: 17px;
+    }
+
+    .nombre-institucion {
+        font-size: 10px;
+    }
+
+    .formulario-contenedor {
+        padding: 22px 15px;
+    }
+
+    .contador {
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   FIN DE ESTILOS EMTD
+========================================== */

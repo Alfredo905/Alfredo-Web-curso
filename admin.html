@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Soporte Técnico EMTD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f6fa;
+            color: #263445;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .estructura {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* MENÚ LATERAL */
+
+        .menu-lateral {
+            width: 250px;
+            min-width: 250px;
+            background: #173b63;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .marca {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .marca h1 {
+            font-size: 19px;
+            margin: 0 0 7px;
+        }
+
+        .marca p {
+            margin: 0;
+            color: #c9d8e8;
+            font-size: 12px;
+        }
+
+        .menu-titulo {
+            padding: 24px 20px 10px;
+            color: #a9bfd5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navegacion {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0 12px;
+        }
+
+        .navegacion button {
+            border: 0;
+            background: transparent;
+            color: #e4edf6;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .navegacion button:hover,
+        .navegacion button.activo {
+            background: #285580;
+            color: white;
+        }
+
+        .zona-sesion {
+            margin-top: auto;
+            padding: 18px 15px;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .usuario-conectado {
+            font-size: 13px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .usuario-conectado span {
+            display: block;
+            color: #c9d8e8;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        #boton-cerrar-sesion {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 6px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        #boton-cerrar-sesion:hover {
+            background: #a52b32;
+            border-color: #a52b32;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        .contenido {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .barra-superior {
+            min-height: 76px;
+            background: white;
+            border-bottom: 1px solid #e1e7ee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 30px;
+            gap: 15px;
+        }
+
+        .barra-superior h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .barra-superior p {
+            margin: 5px 0 0;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .etiqueta-rol {
+            background: #e7eff8;
+            color: #174b83;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .seccion {
+            display: none;
+        }
+
+        .seccion.visible {
+            display: block;
+        }
+
+        .introduccion {
+            margin-bottom: 24px;
+        }
+
+        .introduccion h3 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .introduccion p {
+            color: #718096;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* TARJETAS */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e4eaf0;
+            box-shadow: 0 2px 6px rgba(20, 45, 70, .04);
+        }
+
+        .tarjeta .nombre {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .tarjeta .numero {
+            display: block;
+            margin-top: 12px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #173b63;
+        }
+
+        .bloque-informacion {
+            margin-top: 25px;
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            border: 1px solid #e4eaf0;
+        }
+
+        .bloque-informacion h4 {
+            margin: 0 0 12px;
+        }
+
+        .bloque-informacion p {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .estado-carga {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* AVISOS */
+
+        .aviso {
+            display: none;
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            background: #fff1f0;
+            color: #a52b32;
+            line-height: 1.5;
+        }
+
+        .aviso.exito {
+            display: block;
+            background: #e8f7ed;
+            color: #21683b;
+        }
+
+        .aviso.error {
+            display: block;
+            background: #fff1f0;
+            color: #a52b32;
+        }
+
+        /* BOTONES */
+
+        .boton {
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .boton:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .boton-principal {
+            background: #174b83;
+            color: white;
+        }
+
+        .boton-principal:hover {
+            background: #10385f;
+        }
+
+        .boton-secundario {
+            background: #e8eef5;
+            color: #244766;
+        }
+
+        .boton-secundario:hover {
+            background: #dce6f0;
+        }
+
+        .boton-peligro {
+            background: #fff0f0;
+            color: #a52b32;
+        }
+
+        .boton-peligro:hover {
+            background: #ffe0e0;
+        }
+
+        .boton-pequeno {
+            padding: 7px 10px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        /* FORMULARIOS */
+
+        .panel {
+            background: white;
+            border: 1px solid #e4eaf0;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .panel h4 {
+            margin: 0 0 18px;
+            font-size: 16px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #40546a;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            background: white;
+            color: #263445;
+            outline: none;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            border-color: #27669d;
+            box-shadow: 0 0 0 2px rgba(39,102,157,.12);
+        }
+
+        .formulario-acciones {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .ayuda {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+
+        /* TABLA DE USUARIOS */
+
+        .cabecera-listado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cabecera-listado h4 {
+            margin: 0;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e8edf2;
+            text-align: left;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f5f8fb;
+            color: #526579;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+
+        td {
+            color: #34495e;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .estado-activo {
+            background: #e5f6eb;
+            color: #237342;
+        }
+
+        .estado-pendiente {
+            background: #fff4dc;
+            color: #946200;
+        }
+
+        .estado-inactivo {
+            background: #fce8e8;
+            color: #a52b32;
+        }
+
+        .estado-desconocido {
+            background: #edf1f5;
+            color: #596a7b;
+        }
+
+        .sin-resultados {
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+        }
+
+        .acciones-usuario {
+            white-space: nowrap;
+        }
+
+        .filtro-usuarios {
+            max-width: 300px;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        /* OTROS MÓDULOS */
+
+        @media (max-width: 1000px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .formulario {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .estructura {
+                flex-direction: column;
+            }
+
+            .menu-lateral {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .navegacion {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-titulo {
+                padding-top: 15px;
+            }
+
+            .zona-sesion {
+                margin-top: 15px;
+            }
+
+            .barra-superior {
+                padding: 16px;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            .tarjetas {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .tarjeta {
+                padding: 15px;
+            }
+
+            .tarjeta .numero {
+                font-size: 25px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario-acciones {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="estructura">
+
+    <aside class="menu-lateral">
+
+        <div class="marca">
+            <h1>EMTD | SOPORTE</h1>
+            <p>Portal de administración</p>
+        </div>
+
+        <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+        <nav class="navegacion" aria-label="Menú de administración">
+
+            <button type="button" class="activo" data-seccion="resumen">
+                ▦ &nbsp; Resumen
+            </button>
+
+            <button type="button" data-seccion="usuarios">
+                👥 &nbsp; Usuarios
+            </button>
+
+            <button type="button" data-seccion="incidencias">
+                ▤ &nbsp; Incidencias
+            </button>
+
+            <button type="button" data-seccion="tecnicos">
+                ⚙ &nbsp; Técnicos
+            </button>
+
+            <button type="button" data-seccion="departamentos">
+                ▣ &nbsp; Departamentos
+            </button>
+
+            <button type="button" data-seccion="configuracion">
+                ⚙ &nbsp; Configuración
+            </button>
+
+        </nav>
+
+        <div class="zona-sesion">
+
+            <div class="usuario-conectado">
+                <strong id="nombre-administrador">Comprobando usuario...</strong>
+                <span id="correo-administrador"></span>
+            </div>
+
+            <button type="button" id="boton-cerrar-sesion">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="contenido">
+
+        <header class="barra-superior">
+
+            <div>
+                <h2 id="titulo-pagina">Resumen general</h2>
+                <p>Gestión y supervisión del soporte técnico EMTD</p>
+            </div>
+
+            <span class="etiqueta-rol">ADMINISTRADOR</span>
+
+        </header>
+
+        <main>
+
+            <div id="aviso-error" class="aviso" role="alert"></div>
+
+            <!-- RESUMEN -->
+
+            <section id="seccion-resumen" class="seccion visible">
+
+                <div class="introduccion">
+                    <h3>Bienvenido al panel de administración</h3>
+                    <p>
+                        Desde aquí puedes supervisar la actividad general
+                        de la plataforma de soporte técnico.
+                    </p>
+                </div>
+
+                <div class="tarjetas">
+
+                    <article class="tarjeta">
+                        <span class="nombre">Usuarios registrados</span>
+                        <strong class="numero" id="total-usuarios">—</strong>
+                    </article>
+
+                    <article class="tarjeta">
+                        <span class="nombre">Incidencias registradas</span>
+                        <strong class="numero" id="total-incidencias">—</strong>
+                    </article>
+
+                    <article class="tarjeta">
+                        <span class="nombre">Departamentos</span>
+                        <strong class="numero" id="total-departamentos">—</strong>
+                    </article>
+
+                    <article class="tarjeta">
+                        <span class="nombre">Técnicos registrados</span>
+                        <strong class="numero" id="total-tecnicos">—</strong>
+                    </article>
+
+                </div>
+
+                <div class="bloque-informacion">
+                    <h4>Estado de la plataforma</h4>
+                    <p id="estado-plataforma">
+                        Consultando información del servidor...
+                    </p>
+                    <div class="estado-carga" id="fecha-actualizacion"></div>
+                </div>
+
+            </section>
+
+            <!-- USUARIOS -->
+
+            <section id="seccion-usuarios" class="seccion">
+
+                <div class="introduccion">
+                    <h3>Gestión de usuarios</h3>
+                    <p>
+                        Crea y administra las cuentas de los trabajadores
+                        de la Escuela Municipal de Talento Digital.
+                    </p>
+                </div>
+
+                <div id="aviso-usuarios" class="aviso" role="alert"></div>
+
+                <!-- CREAR USUARIO -->
+
+                <div class="panel">
+
+                    <h4>Crear una nueva cuenta</h4>
+
+                    <form id="formulario-usuario" class="formulario">
+
+                        <div class="campo">
+                            <label for="nuevo-nombre">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="nuevo-nombre"
+                                name="nombre"
+                                maxlength="100"
+                                placeholder="Nombre y apellidos"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="nuevo-correo">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="nuevo-correo"
+                                name="correo"
+                                maxlength="150"
+                                placeholder="trabajador@ejemplo.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="nuevo-rol">Perfil de usuario</label>
+                            <select id="nuevo-rol" name="rol" required>
+                                <option value="empleado">Empleado</option>
+                                <option value="tecnico">Técnico</option>
+                                <option value="responsable_soporte">
+                                    Responsable de soporte
+                                </option>
+                                <option value="administrador">
+                                    Administrador
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="formulario-acciones">
+                            <button
+                                type="submit"
+                                class="boton boton-principal"
+                                id="boton-crear-usuario"
+                            >
+                                Crear cuenta y enviar invitación
+                            </button>
+
+                            <button
+                                type="reset"
+                                class="boton boton-secundario"
+                            >
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p class="ayuda">
+                        La persona recibirá un correo electrónico con un enlace
+                        para activar su cuenta y establecer su propia contraseña.
+                    </p>
+
+                </div>
+
+                <!-- LISTADO DE USUARIOS -->
+
+                <div class="panel">
+
+                    <div class="cabecera-listado">
+
+                        <h4>Usuarios registrados</h4>
+
+                        <div>
+                            <input
+                                type="search"
+                                id="filtro-usuarios"
+                                class="filtro-usuarios"
+                                placeholder="Buscar por nombre o correo..."
+                                aria-label="Buscar usuarios"
+                            >
+
+                            <button
+                                type="button"
+                                id="boton-actualizar-usuarios"
+                                class="boton boton-secundario"
+                            >
+                                Actualizar
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="tabla-contenedor">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Correo electrónico</th>
+                                    <th>Perfil</th>
+                                    <th>Estado</th>
+                                    <th>Fecha de creación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-usuarios">
+                                <tr>
+                                    <td colspan="6" class="sin-resultados">
+                                        Cargando usuarios...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="ayuda" id="contador-usuarios"></p>
+
+                </div>
+
+            </section>
+
+            <!-- INCIDENCIAS -->
+
+            <section id="seccion-incidencias" class="seccion">
+
+                <div class="introduccion">
+                    <h3>Gestión de incidencias</h3>
+                    <p>
+                        Desde esta sección se podrán consultar y supervisar
+                        las incidencias recibidas.
+                    </p>
+                </div>
+
+                <div class="bloque-informacion">
+                    <h4>Control de tickets</h4>
+                    <p>
+                        Próxima implementación: listado de incidencias,
+                        estados, prioridades y seguimiento.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- TÉCNICOS -->
+
+            <section id="seccion-tecnicos" class="seccion">
+
+                <div class="introduccion">
+                    <h3>Gestión de técnicos</h3>
+                    <p>
+                        Administración de los profesionales encargados
+                        de resolver las incidencias.
+                    </p>
+                </div>
+
+                <div class="bloque-informacion">
+                    <h4>Equipo técnico</h4>
+                    <p>
+                        Próxima implementación: asignaciones,
+                        disponibilidad y carga de trabajo.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- DEPARTAMENTOS -->
+
+            <section id="seccion-departamentos" class="seccion">
+
+                <div class="introduccion">
+                    <h3>Departamentos</h3>
+                    <p>
+                        Gestión de las diferentes áreas de la organización.
+                    </p>
+                </div>
+
+                <div class="bloque-informacion">
+                    <h4>Organización interna</h4>
+                    <p>
+                        Próxima implementación: consulta, creación,
+                        modificación y gestión de departamentos.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- CONFIGURACIÓN -->
+
+            <section id="seccion-configuracion" class="seccion">
+
+                <div class="introduccion">
+                    <h3>Configuración</h3>
+                    <p>
+                        Parámetros generales de la plataforma de soporte.
+                    </p>
+                </div>
+
+                <div class="bloque-informacion">
+                    <h4>Configuración general</h4>
+                    <p>
+                        Próxima implementación: parámetros de funcionamiento,
+                        seguridad y automatizaciones.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const botonesMenu = document.querySelectorAll("[data-seccion]");
+    const secciones = document.querySelectorAll(".seccion");
+    const titulo = document.getElementById("titulo-pagina");
+    const avisoError = document.getElementById("aviso-error");
+
+    const avisoUsuarios = document.getElementById("aviso-usuarios");
+    const formularioUsuario = document.getElementById("formulario-usuario");
+    const tablaUsuarios = document.getElementById("tabla-usuarios");
+    const filtroUsuarios = document.getElementById("filtro-usuarios");
+
+    let usuariosCargados = [];
+
+    const titulos = {
+        resumen: "Resumen general",
+        usuarios: "Gestión de usuarios",
+        incidencias: "Gestión de incidencias",
+        tecnicos: "Gestión de técnicos",
+        departamentos: "Departamentos",
+        configuracion: "Configuración"
+    };
+
+    const nombresRoles = {
+        empleado: "Empleado",
+        tecnico: "Técnico",
+        responsable_soporte: "Responsable de soporte",
+        administrador: "Administrador"
+    };
+
+    // FUNCIONES GENERALES
+
+    function mostrarAviso(elemento, mensaje, tipo) {
+        elemento.textContent = mensaje;
+        elemento.className = "aviso " + tipo;
+        elemento.style.display = "block";
+    }
+
+    function ocultarAviso(elemento) {
+        elemento.textContent = "";
+        elemento.className = "aviso";
+        elemento.style.display = "none";
+    }
+
+    async function solicitar(url, opciones = {}) {
+
+        const respuesta = await fetch(url, {
+            credentials: "same-origin",
+            ...opciones,
+            headers: {
+                ...(opciones.body ? {
+                    "Content-Type": "application/json"
+                } : {}),
+                ...(opciones.headers || {})
+            }
+        });
+
+        let resultado;
+
+        try {
+            resultado = await respuesta.json();
+        } catch {
+            resultado = {};
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.mensaje ||
+                resultado.error ||
+                "Se ha producido un error en la operación."
+            );
+        }
+
+        if (resultado.estado === "error") {
+            throw new Error(
+                resultado.mensaje || "No se pudo completar la operación."
+            );
+        }
+
+        return resultado;
+    }
+
+    function escaparTexto(valor) {
+        return String(valor ?? "");
+    }
+
+    function obtenerNombreRol(rol) {
+        return nombresRoles[rol] || rol || "Sin especificar";
+    }
+
+    function obtenerEstado(usuario) {
+        return usuario.estado || "desconocido";
+    }
+
+    function obtenerNombreEstado(estado) {
+        const nombres = {
+            activo: "Activo",
+            pendiente: "Pendiente",
+            inactivo: "Inactivo"
+        };
+
+        return nombres[estado] || "Desconocido";
+    }
+
+    function obtenerClaseEstado(estado) {
+        const clases = {
+            activo: "estado-activo",
+            pendiente: "estado-pendiente",
+            inactivo: "estado-inactivo"
+        };
+
+        return clases[estado] || "estado-desconocido";
+    }
+
+    function formatearFecha(fecha) {
+
+        if (!fecha) {
+            return "—";
+        }
+
+        const fechaObjeto = new Date(fecha);
+
+        if (Number.isNaN(fechaObjeto.getTime())) {
+            return "—";
+        }
+
+        return fechaObjeto.toLocaleDateString("es-ES");
+    }
+
+    // COMPROBAR SESIÓN DE ADMINISTRADOR
+
+    try {
+
+        const resultado = await solicitar(
+            "/api/admin/comprobar-acceso"
+        );
+
+        if (!resultado.usuario ||
+            resultado.usuario.rol !== "administrador") {
+
+            window.location.replace("/login.html");
+            return;
+        }
+
+        document.getElementById("nombre-administrador").textContent =
+            resultado.usuario.nombre;
+
+        document.getElementById("correo-administrador").textContent =
+            resultado.usuario.correo;
+
+    } catch (error) {
+
+        window.location.replace("/login.html");
+        return;
+    }
+
+    // NAVEGACIÓN ENTRE SECCIONES
+
+    botonesMenu.forEach(function (boton) {
+
+        boton.addEventListener("click", async function () {
+
+            const destino = boton.dataset.seccion;
+
+            botonesMenu.forEach(elemento =>
+                elemento.classList.remove("activo")
+            );
+
+            boton.classList.add("activo");
+
+            secciones.forEach(function (seccion) {
+                seccion.classList.remove("visible");
+            });
+
+            document.getElementById(
+                "seccion-" + destino
+            ).classList.add("visible");
+
+            titulo.textContent = titulos[destino];
+
+            ocultarAviso(avisoError);
+
+            if (destino === "usuarios") {
+                await cargarUsuarios();
+            }
+
+        });
+
+    });
+
+    // CARGAR ESTADÍSTICAS
+
+    async function cargarResumen() {
+
+        try {
+
+            const datos = await solicitar("/api/admin/resumen");
+
+            document.getElementById("total-usuarios").textContent =
+                datos.usuarios ?? "0";
+
+            document.getElementById("total-incidencias").textContent =
+                datos.incidencias ?? "0";
+
+            document.getElementById("total-departamentos").textContent =
+                datos.departamentos ?? "0";
+
+            document.getElementById("total-tecnicos").textContent =
+                datos.tecnicos ?? "0";
+
+            document.getElementById("estado-plataforma").textContent =
+                "El servidor está funcionando correctamente.";
+
+            document.getElementById("fecha-actualizacion").textContent =
+                "Última consulta: " + new Date().toLocaleString("es-ES");
+
+        } catch (error) {
+
+            document.getElementById("estado-plataforma").textContent =
+                "No se han podido obtener las estadísticas.";
+
+            mostrarAviso(avisoError, error.message, "error");
+        }
+    }
+
+    // CARGAR USUARIOS
+
+    async function cargarUsuarios() {
+
+        tablaUsuarios.innerHTML = `
+            <tr>
+                <td colspan="6" class="sin-resultados">
+                    Consultando usuarios...
+                </td>
+            </tr>
+        `;
+
+        ocultarAviso(avisoUsuarios);
+
+        try {
+
+            const resultado = await solicitar("/api/admin/usuarios");
+
+            usuariosCargados = Array.isArray(resultado)
+                ? resultado
+                : (resultado.usuarios || []);
+
+            if (!Array.isArray(usuariosCargados)) {
+                usuariosCargados = [];
+            }
+
+            mostrarUsuarios();
+
+        } catch (error) {
+
+            tablaUsuarios.innerHTML = `
+                <tr>
+                    <td colspan="6" class="sin-resultados">
+                        No se ha podido cargar el listado de usuarios.
+                    </td>
+                </tr>
+            `;
+
+            mostrarAviso(
+                avisoUsuarios,
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    // MOSTRAR USUARIOS EN LA TABLA
+
+    function mostrarUsuarios() {
+
+        const busqueda = filtroUsuarios.value
+            .trim()
+            .toLowerCase();
+
+        const usuariosFiltrados = usuariosCargados.filter(usuario => {
+
+            const nombre = String(usuario.nombre || "").toLowerCase();
+            const correo = String(usuario.correo || "").toLowerCase();
+
+            return nombre.includes(busqueda) ||
+                correo.includes(busqueda);
+        });
+
+        tablaUsuarios.innerHTML = "";
+
+        if (usuariosFiltrados.length === 0) {
+
+            tablaUsuarios.innerHTML = `
+                <tr>
+                    <td colspan="6" class="sin-resultados">
+                        No se han encontrado usuarios.
+                    </td>
+                </tr>
+            `;
+
+            document.getElementById("contador-usuarios").textContent =
+                "No hay usuarios que mostrar.";
+
+            return;
+        }
+
+        usuariosFiltrados.forEach(function (usuario) {
+
+            const fila = document.createElement("tr");
+
+            const estado = obtenerEstado(usuario);
+
+            const celdaNombre = document.createElement("td");
+            celdaNombre.textContent = escaparTexto(usuario.nombre);
+
+            const celdaCorreo = document.createElement("td");
+            celdaCorreo.textContent = escaparTexto(usuario.correo);
+
+            const celdaRol = document.createElement("td");
+            celdaRol.textContent = obtenerNombreRol(usuario.rol);
+
+            const celdaEstado = document.createElement("td");
+            const etiqueta = document.createElement("span");
+
+            etiqueta.className =
+                "estado " + obtenerClaseEstado(estado);
+
+            etiqueta.textContent = obtenerNombreEstado(estado);
+
+            celdaEstado.appendChild(etiqueta);
+
+            const celdaFecha = document.createElement("td");
+            celdaFecha.textContent = formatearFecha(
+                usuario.fechaCreacion
+            );
+
+            const celdaAcciones = document.createElement("td");
+            celdaAcciones.className = "acciones-usuario";
+
+            // BOTÓN MODIFICAR
+
+            const botonEditar = document.createElement("button");
+
+            botonEditar.type = "button";
+            botonEditar.className =
+                "boton boton-secundario boton-pequeno";
+
+            botonEditar.textContent = "Editar";
+
+            botonEditar.addEventListener("click", function () {
+                editarUsuario(usuario);
+            });
+
+            celdaAcciones.appendChild(botonEditar);
+
+            // BOTÓN DE INVITACIÓN
+
+            if (estado === "pendiente") {
+
+                const botonReenviar = document.createElement("button");
+
+                botonReenviar.type = "button";
+                botonReenviar.className =
+                    "boton boton-principal boton-pequeno";
+
+                botonReenviar.textContent = "Reenviar invitación";
+
+                botonReenviar.addEventListener("click", function () {
+                    reenviarInvitacion(usuario);
+                });
+
+                celdaAcciones.appendChild(botonReenviar);
+            }
+
+            // BOTÓN ACTIVAR / DESACTIVAR
+
+            if (estado === "activo" || estado === "inactivo") {
+
+                const botonEstado = document.createElement("button");
+
+                botonEstado.type = "button";
+                botonEstado.className =
+                    estado === "activo"
+                        ? "boton boton-peligro boton-pequeno"
+                        : "boton boton-principal boton-pequeno";
+
+                botonEstado.textContent =
+                    estado === "activo" ? "Desactivar" : "Activar";
+
+                botonEstado.addEventListener("click", function () {
+                    cambiarEstadoUsuario(usuario);
+                });
+
+                celdaAcciones.appendChild(botonEstado);
+            }
+
+            fila.appendChild(celdaNombre);
+            fila.appendChild(celdaCorreo);
+            fila.appendChild(celdaRol);
+            fila.appendChild(celdaEstado);
+            fila.appendChild(celdaFecha);
+            fila.appendChild(celdaAcciones);
+
+            tablaUsuarios.appendChild(fila);
+        });
+
+        document.getElementById("contador-usuarios").textContent =
+            "Usuarios mostrados: " + usuariosFiltrados.length +
+            " de " + usuariosCargados.length + ".";
+    }
+
+    // CREAR USUARIO
+
+    formularioUsuario.addEventListener("submit", async function (evento) {
+
+        evento.preventDefault();
+
+        ocultarAviso(avisoUsuarios);
+
+        const boton = document.getElementById("boton-crear-usuario");
+
+        const datos = {
+            nombre: document.getElementById("nuevo-nombre").value.trim(),
+            correo: document.getElementById("nuevo-correo").value.trim(),
+            rol: document.getElementById("nuevo-rol").value
+        };
+
+        if (!datos.nombre || !datos.correo || !datos.rol) {
+
+            mostrarAviso(
+                avisoUsuarios,
+                "Completa todos los campos antes de continuar.",
+                "error"
+            );
+
+            return;
+        }
+
+        boton.disabled = true;
+        boton.textContent = "Creando cuenta...";
+
+        try {
+
+            const resultado = await solicitar(
+                "/api/admin/usuarios",
+                {
+                    method: "POST",
+                    body: JSON.stringify(datos)
+                }
+            );
+
+            formularioUsuario.reset();
+
+            await cargarUsuarios();
+            await cargarResumen();
+
+            mostrarAviso(
+                avisoUsuarios,
+                resultado.mensaje ||
+                "La cuenta se ha creado. Comprueba el estado de la invitación.",
+                "exito"
+            );
+
+        } catch (error) {
+
+            mostrarAviso(
+                avisoUsuarios,
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = "Crear cuenta y enviar invitación";
+        }
+    });
+
+    // MODIFICAR USUARIO
+
+    async function editarUsuario(usuario) {
+
+        const nuevoNombre = window.prompt(
+            "Nombre completo:",
+            usuario.nombre || ""
+        );
+
+        if (nuevoNombre === null) {
+            return;
+        }
+
+        const nombre = nuevoNombre.trim();
+
+        if (!nombre) {
+            alert("El nombre no puede estar vacío.");
+            return;
+        }
+
+        const nuevoCorreo = window.prompt(
+            "Correo electrónico:",
+            usuario.correo || ""
+        );
+
+        if (nuevoCorreo === null) {
+            return;
+        }
+
+        const correo = nuevoCorreo.trim();
+
+        if (!correo) {
+            alert("El correo electrónico no puede estar vacío.");
+            return;
+        }
+
+        const rolActual = usuario.rol || "empleado";
+
+        const opcionesRol = [
+            "empleado",
+            "tecnico",
+            "responsable_soporte",
+            "administrador"
+        ];
+
+        const rolElegido = window.prompt(
+            "Escribe el nuevo perfil:\n\n" +
+            "empleado\n" +
+            "tecnico\n" +
+            "responsable_soporte\n" +
+            "administrador",
+            rolActual
+        );
+
+        if (rolElegido === null) {
+            return;
+        }
+
+        const rol = rolElegido.trim();
+
+        if (!opcionesRol.includes(rol)) {
+            alert("El perfil indicado no es válido.");
+            return;
+        }
+
+        if (!window.confirm(
+            "¿Confirmas los cambios de este usuario?"
+        )) {
+            return;
+        }
+
+        try {
+
+            const resultado = await solicitar(
+                "/api/admin/usuarios/" +
+                encodeURIComponent(usuario.id),
+                {
+                    method: "PUT",
+                    body: JSON.stringify({
+                        nombre,
+                        correo,
+                        rol
+                    })
+                }
+            );
+
+            mostrarAviso(
+                avisoUsuarios,
+                resultado.mensaje || "Usuario actualizado correctamente.",
+                "exito"
+            );
+
+            await cargarUsuarios();
+            await cargarResumen();
+
+        } catch (error) {
+
+            mostrarAviso(
+                avisoUsuarios,
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    // ACTIVAR O DESACTIVAR USUARIO
+
+    async function cambiarEstadoUsuario(usuario) {
+
+        const estadoActual = obtenerEstado(usuario);
+
+        const nuevoEstado = estadoActual === "activo"
+            ? "inactivo"
+            : "activo";
+
+        const accion = nuevoEstado === "activo"
+            ? "activar"
+            : "desactivar";
+
+        if (!window.confirm(
+            "¿Seguro que deseas " + accion +
+            " la cuenta de " + usuario.nombre + "?"
+        )) {
+            return;
+        }
+
+        try {
+
+            const resultado = await solicitar(
+                "/api/admin/usuarios/" +
+                encodeURIComponent(usuario.id) +
+                "/estado",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        estado: nuevoEstado
+                    })
+                }
+            );
+
+            mostrarAviso(
+                avisoUsuarios,
+                resultado.mensaje ||
+                "El estado del usuario se ha actualizado.",
+                "exito"
+            );
+
+            await cargarUsuarios();
+            await cargarResumen();
+
+        } catch (error) {
+
+            mostrarAviso(
+                avisoUsuarios,
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    // REENVIAR INVITACIÓN
+
+    async function reenviarInvitacion(usuario) {
+
+        if (!window.confirm(
+            "¿Deseas enviar una nueva invitación de activación a " +
+            usuario.correo + "?"
+        )) {
+            return;
+        }
+
+        try {
+
+            const resultado = await solicitar(
+                "/api/admin/usuarios/" +
+                encodeURIComponent(usuario.id) +
+                "/reenviar-invitacion",
+                {
+                    method: "POST"
+                }
+            );
+
+            mostrarAviso(
+                avisoUsuarios,
+                resultado.mensaje ||
+                "La invitación se ha procesado correctamente.",
+                "exito"
+            );
+
+            await cargarUsuarios();
+
+        } catch (error) {
+
+            mostrarAviso(
+                avisoUsuarios,
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    // BUSCADOR
+
+    filtroUsuarios.addEventListener("input", mostrarUsuarios);
+
+    // ACTUALIZAR LISTADO
+
+    document.getElementById("boton-actualizar-usuarios")
+        .addEventListener("click", cargarUsuarios);
+
+    // CERRAR SESIÓN
+
+    document.getElementById("boton-cerrar-sesion")
+        .addEventListener("click", async function () {
+
+            if (!window.confirm("¿Deseas cerrar tu sesión?")) {
+                return;
+            }
+
+            const boton = this;
+
+            boton.disabled = true;
+            boton.textContent = "Cerrando sesión...";
+
+            try {
+
+                await solicitar("/api/auth/logout", {
+                    method: "POST"
+                });
+
+                window.location.replace("/login.html");
+
+            } catch (error) {
+
+                alert(error.message);
+
+                boton.disabled = false;
+                boton.textContent = "Cerrar sesión";
+            }
+
+        });
+
+    // INICIO DEL PANEL
+
+    await cargarResumen();
+
+});
+</script>
+
+</body>
+</html>

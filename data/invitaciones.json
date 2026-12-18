@@ -1,0 +1,75 @@
+[
+    {
+        "id": "6868f7f8-8513-407b-8ce7-fe5e48003f14",
+        "usuarioId": "b4b90a6b-a997-4ed9-baa0-936a8d9b8763",
+        "tokenHash": "7fc32ea76f9bbb8e43e5e4dbcbbfcba0b8ac2ca46c160968ee6b45ff32ba706e",
+        "fechaCreacion": "2026-12-17T11:28:42.929Z",
+        "fechaExpiracion": "2026-12-18T11:28:42.929Z",
+        "usado": false
+    },
+    {
+        "id": "6f0e5fbf-ccd2-43ca-9b80-3b7f1ba81e77",
+        "usuarioId": "75036ec1-7db3-4b5a-8c0d-0c869e4050bc",
+        "tokenHash": "fa58a9d088eb4a3ad2b60c25560764b26f80ba8fa7e78286751200c4788939d0",
+        "fechaCreacion": "2026-12-17T11:33:05.653Z",
+        "fechaExpiracion": "2026-12-18T11:33:05.653Z",
+        "usado": true,
+        "fechaInvalidacion": "2026-12-17T12:06:25.552Z"
+    },
+    {
+        "id": "523542d0-703c-4c68-baa0-c39b9b8f51a2",
+        "usuarioId": "06720f5d-ec48-4318-986d-041c2ed3d0f3",
+        "tokenHash": "b18c252666339d3a02b59f8b4db25ef1f54a2a4a1128c6b4f0b0c62858f8d08f",
+        "fechaCreacion": "2026-12-17T11:33:42.462Z",
+        "fechaExpiracion": "2026-12-18T11:33:42.462Z",
+        "usado": false
+    },
+    {
+        "id": "bba96643-1c9a-4a2f-b408-79e7541dc38a",
+        "usuarioId": "f3b1b235-02cc-47f4-966b-18a684fcbe34",
+        "tokenHash": "0f4e610b3c5424241da06b3824226a74ca308d35dee03648bcd8f1c200d665d7",
+        "fechaCreacion": "2026-12-17T11:35:20.784Z",
+        "fechaExpiracion": "2026-12-18T11:35:20.784Z",
+        "usado": false
+    },
+    {
+        "id": "86076f7f-e4d7-4a07-8987-ce9ee67abbd9",
+        "usuarioId": "9a66d8a6-1fc1-48b6-9533-cedc9476247d",
+        "tokenHash": "46e4b4e6071ee1fed05530c8b21cf344e8e0d748d3df2242336ba5fe892114bb",
+        "fechaCreacion": "2026-12-17T11:36:11.733Z",
+        "fechaExpiracion": "2026-12-18T11:36:11.733Z",
+        "usado": false
+    },
+    {
+        "id": "893c4aba-5122-4393-97f3-1e8d90292e91",
+        "usuarioId": "9fb23388-1c77-4462-a12d-dd3814bc344c",
+        "tokenHash": "05657718fd79bae7c612adf0ecbc2496a28831ff3bc20b5ee392de485ac6c61d",
+        "fechaCreacion": "2026-12-17T11:37:48.991Z",
+        "fechaExpiracion": "2026-12-18T11:37:48.991Z",
+        "usado": false
+    },
+    {
+        "id": "123b2b1f-1fe3-4fff-a604-46753d7c0320",
+        "usuarioId": "a5b0d093-b180-4e2e-8782-ee3cf155057e",
+        "tokenHash": "662c77575458697e373e3765f0472a5b5f1461df8c2fbab884913b32df51a6f2",
+        "fechaCreacion": "2026-12-17T11:38:49.144Z",
+        "fechaExpiracion": "2026-12-18T11:38:49.144Z",
+        "usado": false
+    },
+    {
+        "id": "30942489-652c-4799-9af1-140697e0036a",
+        "usuarioId": "7a5091b1-ebd5-44b7-94b9-ee94d2e71cd1",
+        "tokenHash": "3d9eb68857e61341cac4f91d0a06a2a772ff27ee684f487a33c5d256960d653c",
+        "fechaCreacion": "2026-12-17T11:40:44.479Z",
+        "fechaExpiracion": "2026-12-18T11:40:44.479Z",
+        "usado": false
+    },
+    {
+        "id": "d7ce876b-7e43-4edb-a95a-b9785a09e634",
+        "usuarioId": "75036ec1-7db3-4b5a-8c0d-0c869e4050bc",
+        "tokenHash": "9108a5ff0238083ad901fdf43b27b1e34a184ec9c57301d338f9c15dfb25a405",
+        "fechaCreacion": "2026-12-17T12:06:25.552Z",
+        "fechaExpiracion": "2026-12-18T12:06:25.552Z",
+        "usado": false
+    }
+]

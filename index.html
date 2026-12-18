@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Aplicación web demostrativa de soporte técnico de la Escuela Municipal de Talento Digital.">
+
+    <meta name="theme-color" content="#263B49">
+
+    <title>Soporte Técnico | EMTD</title>
+
+    <!-- HOJA DE ESTILOS -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         CABECERA CORPORATIVA EMTD
+    ========================================== -->
+
+    <header class="cabecera">
+
+        <div class="cabecera-contenido">
+
+            <div class="identidad">
+
+                <div class="logotipo" aria-label="Logotipo EMTD">
+                    EMTD
+                </div>
+
+                <div class="identidad-texto">
+
+                    <span class="nombre-aplicacion">
+                        Soporte Técnico
+                    </span>
+
+                    <span class="nombre-institucion">
+                        Escuela Municipal de Talento Digital
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="entorno-demostracion">
+
+                <span class="indicador" aria-hidden="true"></span>
+
+                <span>
+                    PROYECTO DEMOSTRATIVO EDUCATIVO
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
+    <main class="contenedor">
+
+        <section
+            class="formulario-contenedor"
+            aria-labelledby="titulo-formulario"
+        >
+
+            <!-- PRESENTACIÓN -->
+
+            <div class="encabezado-formulario">
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta-superior">
+                        EMTD / SERVICIOS DIGITALES
+                    </span>
+
+                    <h1 id="titulo-formulario">
+                        Soporte Técnico
+                    </h1>
+
+                    <p class="nombre-completo">
+                        Soporte Técnico — Escuela Municipal de Talento Digital
+                    </p>
+
+                    <p class="descripcion-formulario">
+                        Cumplimenta los siguientes campos para comunicar
+                        una incidencia al departamento de soporte técnico.
+                        Proporciona la información necesaria para facilitar
+                        la identificación y resolución del problema.
+                    </p>
+
+                </div>
+
+
+                <!-- AVISO DEL PROYECTO -->
+
+                <div class="aviso-demostracion">
+
+                    <strong>
+                        Entorno educativo de demostración
+                    </strong>
+
+                    <span>
+                        Esta aplicación es un proyecto demostrativo
+                        educativo y no constituye una plataforma oficial
+                        municipal en producción. Los datos introducidos
+                        no se almacenan ni se envían a un servidor.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 FORMULARIO DE INCIDENCIAS
+            ================================== -->
+
+            <form
+                id="formulario-incidencia"
+                action="#"
+                method="post"
+                novalidate
+            >
+
+                <!-- 01. DATOS DEL SOLICITANTE -->
+
+                <h3>01. Datos del solicitante</h3>
+
+
+                <div class="grupo-campo">
+
+                    <label for="nombre">
+                        Nombre del usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        maxlength="30"
+                        placeholder="Introduce tu nombre y apellidos"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <small>
+                        Máximo 30 caracteres.
+                    </small>
+
+                </div>
+
+
+                <div class="grupo-campo">
+
+                    <label for="correo">
+                        Dirección de correo de contacto
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        maxlength="30"
+                        placeholder="nombre@empresa.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <small>
+                        Máximo 30 caracteres.
+                    </small>
+
+                </div>
+
+
+                <!-- 02. INFORMACIÓN DE LA INCIDENCIA -->
+
+                <h3>02. Información de la incidencia</h3>
+
+
+                <div class="grupo-campo">
+
+                    <label for="puede-trabajar">
+                        ¿La incidencia permite seguir trabajando?
+                    </label>
+
+                    <select
+                        id="puede-trabajar"
+                        name="puede-trabajar"
+                        required
+                    >
+
+                        <option value="">
+                            Selecciona una respuesta
+                        </option>
+
+                        <option value="SI">
+                            SI
+                        </option>
+
+                        <option value="NO">
+                            NO
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SELECCIÓN DEL ÁMBITO -->
+
+                <div class="grupo-campo">
+
+                    <span
+                        class="etiqueta-campo"
+                        id="etiqueta-ambito"
+                    >
+                        Elige el ámbito en el que tienes la incidencia
+                    </span>
+
+
+                    <div
+                        class="botones-ambito"
+                        role="group"
+                        aria-labelledby="etiqueta-ambito"
+                    >
+
+                        <button
+                            type="button"
+                            class="boton-ambito"
+                            data-ambito="hardware"
+                            aria-pressed="false"
+                        >
+                            Hardware y configuración del equipo
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="boton-ambito"
+                            data-ambito="o365"
+                            aria-pressed="false"
+                        >
+                            O365
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="boton-ambito"
+                            data-ambito="corporativas"
+                            aria-pressed="false"
+                        >
+                            Aplicaciones Corporativas
+                        </button>
+
+                    </div>
+
+
+                    <!-- VALOR DEL ÁMBITO SELECCIONADO -->
+
+                    <input
+                        type="hidden"
+                        id="ambito-seleccionado"
+                        name="ambito"
+                    >
+
+                </div>
+
+
+                <!-- TIPO DE INCIDENCIA -->
+
+                <div class="grupo-campo">
+
+                    <label for="opcion">
+                        Elige la opción en la que tienes la incidencia
+                    </label>
+
+                    <select
+                        id="opcion"
+                        name="opcion"
+                        disabled
+                        required
+                    >
+
+                        <option value="">
+                            Primero selecciona un ámbito
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 03. DESCRIPCIÓN DE LA INCIDENCIA -->
+
+                <h3>03. Descripción de la incidencia</h3>
+
+
+                <div class="grupo-campo">
+
+                    <label for="descripcion">
+                        Descripción de la incidencia
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        maxlength="100"
+                        rows="5"
+                        placeholder="Describe brevemente el problema..."
+                        required
+                    ></textarea>
+
+
+                    <!-- CONTADOR DE CARACTERES -->
+
+                    <div class="contador">
+
+                        <span>
+                            Máximo 100 caracteres
+                        </span>
+
+                        <span>
+                            <strong id="caracteres">0</strong> / 100
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     BOTONES DE ACCIÓN
+                ================================== -->
+
+                <div class="botones-formulario">
+
+                    <button
+                        type="reset"
+                        class="boton-limpiar"
+                    >
+                        Limpiar formulario
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="boton-enviar"
+                    >
+                        Enviar incidencia
+                    </button>
+
+                </div>
+
+
+                <!-- MENSAJE DE VALIDACIÓN -->
+
+                <div
+                    id="mensaje"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         PIE DE PÁGINA CORPORATIVO
+    ========================================== -->
+
+    <footer>
+
+        <p>
+            <strong>EMTD</strong> · Escuela Municipal de Talento Digital
+        </p>
+
+        <p>
+            Proyecto demostrativo educativo · Soporte Técnico
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
